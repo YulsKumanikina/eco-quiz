@@ -1,0 +1,165 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    /* Фон как на вашем скриншоте */
+    background: linear-gradient(90deg, #76b852, #f7d02c);
+    text-align: center;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    /* Эффект матового стекла (глассморфизм) */
+    background: rgba(243, 249, 227, 0.6); /* Полупрозрачный светло-зеленый */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Для Safari */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    max-width: 600px;
+    width: 95%;
+}
+
+#theme-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 15px;
+    display: block;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+h1 {
+    color: #3e721d;
+    margin-bottom: 30px;
+    font-size: 34px;
+    font-weight: bold;
+}
+
+#game-box {
+    margin: 30px 0;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#fact-text {
+    font-size: 22px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+    color: #333;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#fact-text.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#explanation {
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #3e721d; /* Приглушенный зеленый для правильных ответов */
+    opacity: 0;
+    padding: 10px;
+    font-weight: 500;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#explanation.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#controls {
+    margin: 30px 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#btn-true {
+    background-color: #5cb85c;
+}
+
+#btn-false {
+    background-color: #d9534f;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none; /* Убираем сдвиг при клике на заблокированную кнопку */
+}
+
+#progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    margin: 25px 0 10px 0;
+    overflow: hidden;
+}
+
+#progress-fill {
+    height: 100%;
+    width: 0; /* Начинаем с 0 */
+    background: linear-gradient(90deg, #8BC34A, #FFC107);
+    border-radius: 4px;
+    transition: width 0.5s ease-in-out;
+}
+
+#progress {
+    font-weight: normal;
+    color: #555;
+    font-size: 14px;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+    }
+    h1 {
+        font-size: 28px;
+    }
+    #fact-text {
+        font-size: 18px;
+    }
+    .btn {
+        padding: 12px 25px;
+        font-size: 16px;
+    }
+}

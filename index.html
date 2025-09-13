@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Верю/Не верю: Переработка отходов</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div class="container">
+        <!-- ИЗМЕНЕНИЕ: Новая иконка, подходящая под ваш дизайн -->
+        <img id="theme-icon" src="assets/recycling_icon.png" alt="Переработка">
+        <h1>РазДеляй! Правда или Миф? </h1>
+
+        <div id="game-box">
+            <p id="fact-text"></p>
+            <p id="explanation"></p>
+        </div>
+
+        <div id="controls">
+            <button class="btn" id="btn-true">Верю</button>
+            <button class="btn" id="btn-false">Не верю</button>
+        </div>
+
+        <div id="progress-bar">
+            <div id="progress-fill"></div>
+        </div>
+
+        <div id="progress">
+            Вопрос <span id="current">1</span> из <span id="total">10</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('service-worker.js')
+                .then(registration => {
+                    console.log('Service Worker зарегистрирован!', registration);
+                })
+                .catch(error => {
+                    console.log('Ошибка регистрации Service Worker:', error);
+                });
+        });
+    }
+</script>
+</html>
